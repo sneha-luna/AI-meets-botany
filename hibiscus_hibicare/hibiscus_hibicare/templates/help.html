@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Help & Support{% endblock %}
+{% block content %}
+    <div class="dashboard-container help-container">
+        <!-- Large green hero like screenshot -->
+        <div class="page-hero">
+            <h1>How can we help you?</h1>
+            <p>Find answers to common questions and get support for using HibiCare</p>
+        </div>
+
+        <!-- Three-column help grid -->
+        <div class="help-grid">
+            <div class="help-card">
+                <div class="help-icon getting-started"><i class="fas fa-book-open"></i></div>
+                <h3>Getting Started</h3>
+                <ul class="help-list">
+                    <li>How to take a photo of your hibiscus plant</li>
+                    <li>Understanding scan results and accuracy percentages</li>
+                    <li>Interpreting disease detection recommendations</li>
+                    <li>Best practices for photo capture</li>
+                </ul>
+            </div>
+
+            <div class="help-card">
+                <div class="help-icon care"><i class="fas fa-question-circle"></i></div>
+                <h3>Plant Care Guidelines</h3>
+                <ul class="help-list">
+                    <li>Watering schedule for hibiscus plants</li>
+                    <li>Proper fertilization techniques</li>
+                    <li>Sunlight and positioning requirements</li>
+                    <li>Seasonal care adjustments</li>
+                </ul>
+            </div>
+
+            <div class="help-card">
+                <div class="help-icon disease"><i class="fas fa-comments"></i></div>
+                <h3>Disease Treatment</h3>
+                <ul class="help-list">
+                    <li>Common hibiscus diseases and symptoms</li>
+                    <li>Organic treatment options</li>
+                    <li>Chemical treatment guidelines</li>
+                    <li>Prevention strategies</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+{% endblock %}

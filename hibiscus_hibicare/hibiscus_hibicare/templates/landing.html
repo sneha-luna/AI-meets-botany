@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HibiCare - AI Plant Care</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Phosphor Icons for a clean look -->
+    <script src="https://unpkg.com/@phosphor-icons/web@2.1.1/dist/phosphor.js"></script>
+</head>
+<body>
+    <header class="navbar-landing">
+        <div class="navbar-landing-container">
+            <div class="navbar-brand-container">
+                <img src="{{ url_for('static', filename='images/hibicare_logo.png') }}" alt="HibiCare Logo" class="navbar-logo">
+                <span class="navbar-brand-text">HibiCare</span>
+            </div>
+            <nav class="navbar-links">
+                <a href="#features">Features</a>
+                <a href="#how-it-works">How It Works</a>
+                <a href="#testimonials">Testimonials</a>
+                <a href="{{ url_for('login') }}" class="btn-get-started">Get Started</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="hero-content">
+                <h1>Heal Your <span class="highlight">Hibiscus Plants</span> with AI</h1>
+                <p>Detect plant diseases instantly with our AI-powered technology. Get accurate diagnoses, treatment recommendations, and prevention tips to keep your hibiscus plants healthy and thriving.</p>
+                <div class="hero-buttons">
+                    <a href="{{ url_for('login') }}" class="btn btn-primary">Start Diagnosing Now</a>
+                    <a href="#features" class="btn btn-secondary">Learn More</a>
+                </div>
+                <div class="stats-container">
+                    <div class="stat">
+                        <h3>10,000+</h3>
+                        <p>Plants Diagnosed</p>
+                    </div>
+                    <div class="stat">
+                        <h3>95%</h3>
+                        <p>Accuracy Rate</p>
+                    </div>
+                    <div class="stat">
+                        <h3>500+</h3>
+                        <p>Happy Users</p>
+                    </div>
+                    <div class="stat">
+                        <h3>24/7</h3>
+                        <p>Available</p>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-image-container">
+                <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Healthy plants" class="hero-image">
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section id="features" class="features-section">
+            <h2>Powerful Features for Plant Care</h2>
+            <p class="subtitle">Our advanced AI technology combined with expert plant knowledge delivers accurate diagnoses and actionable insights for your hibiscus plants.</p>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="icon-circle">
+                        <img src="{{ url_for('static', filename='images/camera.jpg') }}" alt="HibiCare Logo" class="footer-logo">
+                        <i class="ph ph-camera"></i>
+                    </div>
+                    <h3>AI-Powered Detection</h3>
+                    <p>Take a photo and get instant disease diagnosis with high accuracy using advanced machine learning algorithms.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon-circle">
+                        <img src="{{ url_for('static', filename='images/lightning.jpg') }}" alt="HibiCare Logo" class="footer-logo">
+                        <i class="ph ph-lightning-a"></i>
+                    </div>
+                    <h3>Instant Results</h3>
+                    <p>Get immediate results with confidence scores and detailed treatment recommendations for your plants.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon-circle">
+                        <img src="{{ url_for('static', filename='images/shield.jpg') }}" alt="HibiCare Logo" class="footer-logo">
+                        <i class="ph ph-shield"></i>
+                    </div>
+                    <h3>Prevention Tips</h3>
+                    <p>Learn how to prevent diseases before they occur with our comprehensive prevention guidelines.</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- How It Works Section -->
+        <section id="how-it-works" class="how-it-works-section">
+            <h2>How HibiCare Works</h2>
+            <p class="subtitle">Get plant diagnoses in three simple steps</p>
+            <div class="how-it-works-grid">
+                <div class="step">
+                    <div class="icon-circle">
+                        <img src="{{ url_for('static', filename='images/camera.jpg') }}" alt="HibiCare Logo" class="footer-logo">
+                        <i class="ph ph-camera"></i></div>
+                    <h3>1. Take a Photo</h3>
+                    <p>Simply capture a clear photo of your hibiscus plant using your camera or upload from gallery.</p>
+                </div>
+                <div class="step">
+                    <div class="icon-circle">
+                        <img src="{{ url_for('static', filename='images/lightning.jpg') }}" alt="HibiCare Logo" class="footer-logo">
+                        <i class="ph ph-lightning-a"></i></div>
+                    <h3>2. AI Analysis</h3>
+                    <p>Our advanced AI analyzes the image and identifies potential diseases with high accuracy.</p>
+                </div>
+                <div class="step">
+                    <div class="icon-circle">
+                        <img src="{{ url_for('static', filename='images/res.png') }}" alt="HibiCare Logo" class="footer-logo">
+                        <i class="ph ph-check-circle"></i></div>
+                    <h3>3. Get Results</h3>
+                    <p>Receive instant diagnosis with treatment recommendations and prevention tips.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section id="testimonials" class="testimonials-section">
+            <h2>What Our Users Say</h2>
+            <p class="subtitle">Join thousands of satisfied gardeners using HibiCare</p>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="rating">
+                        <i class="ph ph-star-fill"></i><i class="ph ph-star-fill"></i><i class="ph ph-star-fill"></i><i class="ph ph-star-fill"></i><i class="ph ph-star-fill"></i>
+                    </div>
+                    <p class="quote">"HibiCare saved my hibiscus garden! The AI detection is incredibly accurate and the treatment recommendations actually work."</p>
+                    <p class="author">- Sarah Johnson, Home Gardener</p>
+                </div>
+                <div class="testimonial-card">
+                    <div class="rating">
+                        <i class="ph ph-star-fill"></i><i class="ph ph-star-fill"></i><i class="ph ph-star-fill"></i><i class="ph ph-star-fill"></i><i class="ph ph-star-fill"></i>
+                    </div>
+                    <p class="quote">"As a professional, I need reliable tools. HibiCare has become an essential part of my plant care toolkit."</p>
+                    <p class="author">- Mike Chen, Professional Landscaper</p>
+                </div>
+                <div class="testimonial-card">
+                    <div class="rating">
+                        <i class="ph ph-star-fill"></i><i class="ph ph-star-fill"></i><i class="ph ph-star-fill"></i><i class="ph ph-star-fill"></i><i class="ph ph-star-fill"></i>
+                    </div>
+                    <p class="quote">"I love how easy it is to use. Just take a photo and get expert advice instantly. Highly recommended!"</p>
+                    <p class="author">- Emma Davis, Plant Enthusiast</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Call to Action Section -->
+        <section class="cta-section">
+            <h2>Ready to Transform Your Plant Care?</h2>
+            <p>Join thousands of gardeners who trust HibiCare for their plant health needs.</p>
+            <a href="{{ url_for('login') }}" class="btn btn-cta">Start Your Free Diagnosis</a>
+        </section>
+
+    </main>
+    
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-col footer-col-logo">
+                <img src="{{ url_for('static', filename='images/hibicare_logo.png') }}" alt="HibiCare Logo" class="footer-logo">
+                <p>AI-powered plant disease detection for healthier hibiscus plants.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Product</h4>
+                <ul>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#how-it-works">How It Works</a></li>
+                    <li><a href="#">Pricing</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#">Help Center</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#">FAQ</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="#">About</a></li>
+                    <li><a href="#">Privacy</a></li>
+                    <li><a href="#">Terms</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 HibiCare. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

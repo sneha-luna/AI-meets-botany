@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}{{ disease.name }} - Details{% endblock %}
+{% block content %}
+    <div class="dashboard-container disease-page-container">
+        <div class="page-hero">
+            <h1>{{ disease.name }}</h1>
+            <p>Learn symptoms, treatments, and prevention tips</p>
+        </div>
+
+        <div class="diagnosis-card">
+            <div class="result-details">
+                <div class="result-image-container" style="width:260px;height:260px;">
+                    <img src="{{ url_for('static', filename=disease.image) }}" alt="{{ disease.name }}" class="result-image">
+                </div>
+                <div class="result-info">
+                    <h3>Symptoms</h3>
+                    <ul>
+                        {% for s in disease.symptoms %}
+                        <li>{{ s }}</li>
+                        {% endfor %}
+                    </ul>
+
+                    <h3>Treatments</h3>
+                    <ul>
+                        {% for t in disease.treatments %}
+                        <li>{{ t }}</li>
+                        {% endfor %}
+                    </ul>
+
+                    <h3>Prevention</h3>
+                    <ul>
+                        {% for p in disease.prevention %}
+                        <li>{{ p }}</li>
+                        {% endfor %}
+                    </ul>
+
+                    <a href="{{ url_for('plant_diseases') }}" class="btn btn-outline" style="margin-top:10px;">Back to Library</a>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

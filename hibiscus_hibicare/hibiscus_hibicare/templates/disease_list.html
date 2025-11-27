@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Plant Diseases{% endblock %}
+{% block content %}
+    <div class="dashboard-container disease-page-container">
+        <div class="page-hero">
+            <h1>Plant Diseases Library</h1>
+            <p>Browse through common hibiscus diseases and learn about their symptoms, treatments, and prevention</p>
+        </div>
+
+        <div class="notice-card">
+            <div class="notice-icon">🐛</div>
+            <div>
+                <div class="notice-title">Other Conditions</div>
+                <div class="notice-sub">Pests, Environmental Issues & More</div>
+            </div>
+            <div class="notice-arrow">›</div>
+        </div>
+
+        <div class="disease-grid">
+            <div class="disease-card" onclick="location.href='{{ url_for('disease_detail', slug='leaf-scorch') }}'">
+                <div class="thumb">
+                    <img src="{{ url_for('static', filename='images/ph2.jpg') }}" alt="Leaf Scorch">
+                </div>
+                <h3>Leaf Scorch</h3>
+            </div>
+            <div class="disease-card" onclick="location.href='{{ url_for('disease_detail', slug='root-rot') }}'">
+                <div class="thumb">
+                    <img src="{{ url_for('static', filename='images/ph4.jpg') }}" alt="Root Rot">
+                </div>
+                <h3>Root Rot</h3>
+            </div>
+            <div class="disease-card" onclick="location.href='{{ url_for('disease_detail', slug='bacterial-blight') }}'">
+                <div class="thumb">
+                    <img src="{{ url_for('static', filename='images/ph3.jpg') }}" alt="Bacterial Blight">
+                </div>
+                <h3>Bacterial Blight</h3>
+            </div>
+            <div class="disease-card" onclick="location.href='{{ url_for('disease_detail', slug='healthy') }}'">
+                <div class="thumb">
+                    <img src="{{ url_for('static', filename='images/ph1.jpg') }}" alt="Healthy">
+                </div>
+                <h3>Healthy</h3>
+            </div>
+        </div>
+    </div>
+{% endblock %}

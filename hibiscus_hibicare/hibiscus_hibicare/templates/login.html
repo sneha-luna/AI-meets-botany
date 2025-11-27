@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - HibiCare</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web@2.1.1/dist/phosphor.js"></script>
+</head>
+<body class="auth-bg">
+    <header class="auth-header">
+        <a href="{{ url_for('landing') }}" class="back-link">
+            <i class="ph ph-arrow-left"></i> Back to Home
+        </a>
+        <div class="navbar-brand-container">
+            <img src="{{ url_for('static', filename='images/hibicare_logo.png') }}" alt="HibiCare Logo" class="navbar-logo">
+            <span class="navbar-brand-text">HibiCare</span>
+        </div>
+    </header>
+    
+    <div class="auth-welcome">
+        <h1>Welcome to HibiCare</h1>
+    </div>
+
+    <div class="auth-container">
+        <div class="auth-card">
+            <h2>Welcome Back</h2>
+            <p class="subtitle-text">Sign in to continue plant care journey</p>
+            <form method="POST" action="/login">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" placeholder="Enter your email" required>
+                
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" placeholder="Enter your password" required>
+
+                <a href="#" class="forgot-password">Forgot your password?</a>
+                
+                <button type="submit" class="auth-btn">Sign In</button>
+            </form>
+            
+            <p class="signup-link">Don't have an account? <a href="{{ url_for('signup') }}">Sign up</a></p>
+        </div>
+    </div>
+</body>
+</html>

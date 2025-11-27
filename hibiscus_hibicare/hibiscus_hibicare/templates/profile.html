@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Profile{% endblock %}
+{% block content %}
+    <div class="dashboard-container profile-container">
+        <div class="page-hero">
+            <h1>Profile Settings</h1>
+            <p>Manage your account settings and preferences</p>
+        </div>
+
+        <!-- Top user card -->
+        <div class="profile-card">
+            <div class="profile-avatar-container">
+                <div class="profile-avatar">{{ (user.fullname or 'J')[0]|upper }}</div>
+            </div>
+            <div class="profile-info">
+                <h3>{{ user.fullname or 'John Doe' }}</h3>
+                <p>{{ user.email or 'user@example.com' }}</p>
+                <p style="text-align:center;color:#2c7a4b;font-weight:600;">HibiCare Premium Member</p>
+            </div>
+        </div>
+
+        <!-- Action cards grid -->
+        <div class="profile-actions-grid">
+            <a class="profile-action-card" href="{{ url_for('signup') }}">
+                <div class="action-icon edit"><i class="fas fa-edit"></i></div>
+                <h3>Edit Your Account</h3>
+                <p>Update your personal information</p>
+            </a>
+
+            <a class="profile-action-card" href="{{ url_for('help_support') }}">
+                <div class="action-icon help"><i class="fas fa-question-circle"></i></div>
+                <h3>Help and Support</h3>
+                <p>Get help with using HibiCare</p>
+            </a>
+
+            <a class="profile-action-card" href="{{ url_for('signout') }}">
+                <div class="action-icon signout"><i class="fas fa-sign-out-alt"></i></div>
+                <h3>Sign Out</h3>
+                <p>Sign out of your account</p>
+            </a>
+        </div>
+
+        <!-- About/version card -->
+        <div class="about-card">
+            <h2>HibiCare</h2>
+            <p>Version 1.0.0</p>
+            <p class="subtitle">AI-powered plant disease detection for hibiscus plants. Helping gardeners worldwide maintain healthy plants.</p>
+        </div>
+    </div>
+{% endblock %}

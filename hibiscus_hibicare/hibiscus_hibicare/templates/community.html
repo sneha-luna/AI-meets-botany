@@ -1,0 +1,148 @@
+{% extends "base.html" %}
+
+{% block title %}Community - HibiCare{% endblock %}
+
+{% block content %}
+<div class="community-container">
+    <div class="community-header">
+        <h1><i class="fas fa-users"></i> Community</h1>
+        <p>Share your plant disease images and get help from the community</p>
+    </div>
+
+    <!-- Upload Section -->
+    <div class="upload-section">
+        <div class="upload-card">
+            <h2><i class="fas fa-upload"></i> Share Your Plant Image</h2>
+            <form action="{{ url_for('community_upload') }}" method="post" enctype="multipart/form-data" class="upload-form">
+                <div class="form-group">
+                    <label for="title">Title *</label>
+                    <input type="text" id="title" name="title" required placeholder="What's wrong with your plant?">
+                </div>
+                
+                <div class="form-group">
+                    <label for="description">Description</label>
+                    <textarea id="description" name="description" placeholder="Describe the symptoms you're seeing..."></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="image">Plant Image *</label>
+                    <input type="file" id="image" name="image" accept="image/*" required>
+                    <div class="file-info">Upload a clear image of your plant's affected area</div>
+                </div>
+                
+                <button type="submit" class="upload-btn">
+                    <i class="fas fa-share"></i> Share with Community
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Community Posts -->
+    <div class="posts-section">
+        <h2><i class="fas fa-images"></i> Community Posts</h2>
+        
+        {% if posts %}
+            <div class="posts-grid">
+                {% for post in posts %}
+                <div class="post-card">
+                    <div class="post-header">
+                        <div class="post-author">
+                            <div class="author-avatar">{{ post.user_name[0]|upper }}</div>
+                            <div class="author-info">
+                                <div class="author-name">{{ post.user_name }}</div>
+                                <div class="post-time">{{ post.timestamp[:19] }}</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="post-content">
+                        <h3 class="post-title">{{ post.title }}</h3>
+                        {% if post.description %}
+                            <p class="post-description">{{ post.description }}</p>
+                        {% endif %}
+                        
+                        <div class="post-image">
+                            <img src="{{ url_for('static', filename='uploads/' + post.image_filename) }}" 
+                                 alt="{{ post.title }}" 
+                                 onclick="openImageModal(this.src)">
+                        </div>
+                    </div>
+                    
+                    <!-- Comments Section -->
+                    <div class="comments-section">
+                        <div class="comments-list" id="comments-{{ post.id }}">
+                            {% if post.comments %}
+                                {% for comment in post.comments %}
+                                <div class="comment-item">
+                                    <div class="comment-author">
+                                        <div class="comment-avatar">{{ comment.user_name[0]|upper }}</div>
+                                        <div class="comment-info">
+                                            <div class="comment-author-name">{{ comment.user_name }}</div>
+                                            <div class="comment-time">{{ comment.timestamp[:19] }}</div>
+                                        </div>
+                                    </div>
+                                    <div class="comment-text">{{ comment.comment_text }}</div>
+                                </div>
+                                {% endfor %}
+                            {% else %}
+                                <p class="no-comments">No comments yet. Be the first to help!</p>
+                            {% endif %}
+                        </div>
+                        
+                        <form class="comment-form" action="{{ url_for('community_comment') }}" method="post">
+                            <input type="hidden" name="post_id" value="{{ post.id }}">
+                            <div class="comment-input-group">
+                                <input type="text" name="comment_text" placeholder="Share your thoughts or advice..." required>
+                                <button type="submit" class="comment-btn">
+                                    <i class="fas fa-paper-plane"></i>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="no-posts">
+                <i class="fas fa-seedling"></i>
+                <h3>No posts yet</h3>
+                <p>Be the first to share your plant image with the community!</p>
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Image Modal -->
+<div id="imageModal" class="modal">
+    <span class="close">&times;</span>
+    <img class="modal-content" id="modalImage">
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+// Image modal functionality
+function openImageModal(src) {
+    const modal = document.getElementById('imageModal');
+    const modalImg = document.getElementById('modalImage');
+    modal.style.display = 'block';
+    modalImg.src = src;
+}
+
+// Close modal
+document.querySelector('.close').onclick = function() {
+    document.getElementById('imageModal').style.display = 'none';
+}
+
+// Close modal when clicking outside
+window.onclick = function(event) {
+    const modal = document.getElementById('imageModal');
+    if (event.target == modal) {
+        modal.style.display = 'none';
+    }
+}
+
+// Community functionality is now handled server-side
+</script>
+{% endblock %}

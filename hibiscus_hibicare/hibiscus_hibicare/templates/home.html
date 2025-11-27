@@ -1,0 +1,134 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="dashboard-container">
+    <!-- Hero / Welcome Section -->
+    <div class="hero-card">
+        <div class="hero-text-content">
+            <h1>Welcome back, {{ user.fullname }} <span>👋</span></h1>
+            <p>Ready to diagnose your hibiscus plants? Upload an image and get
+                instant AI-powered analysis.</p>
+            <button id="diagnose-btn" class="start-diagnosis-btn">
+                <i class="fas fa-camera"></i> Start New Diagnosis
+            </button>
+        </div>
+        <div class="hero-image-container">
+            <img src="{{ url_for('static', filename='images/logo.png') }}" class="hero-image" alt="Healthy plant">
+        </div>
+    </div>
+
+    <!-- Hidden form for file upload (reused by all buttons) -->
+    <form id="upload-form" action="{{ url_for('predict') }}" method="post" enctype="multipart/form-data" style="display: none;">
+        <input type="file" id="file-input" name="image" accept="image/*" required>
+        <button type="submit" id="upload-submit-btn"></button>
+    </form>
+
+    <!-- Main Content Grid -->
+    <div class="content-grid">
+        <!-- Left: Diagnosis Card -->
+        <div class="diagnosis-card">
+            <h2>Plant Health Diagnosis</h2>
+            <div class="diagnosis-hero">
+                <div class="diag-icon">
+                    <i class="fas fa-camera"></i>
+                </div>
+                <h3>Analyze Your Plant's Health</h3>
+                <p>Upload a clear photo of your hibiscus plant leaves to get
+                    instant AI-powered disease detection and treatment
+                    recommendations.</p>
+                <button id="upload-image-btn" class="btn btn-upload">
+                    <i class="fas fa-upload"></i> Upload Plant Image
+                </button>
+            </div>
+
+            <hr class="card-sep">
+
+            <div class="step-grid">
+                <div class="step-item">
+                    <div class="step-icon"><i class="fas fa-file-upload"></i></div>
+                    <div class="step-title">Upload</div>
+                    <div class="step-sub">Take or select photo</div>
+                </div>
+                <div class="step-item">
+                    <div class="step-icon"><i class="fas fa-search"></i></div>
+                    <div class="step-title">Analyze</div>
+                    <div class="step-sub">AI processes image</div>
+                </div>
+                <div class="step-item">
+                    <div class="step-icon"><i class="fas fa-bolt"></i></div>
+                    <div class="step-title">Results</div>
+                    <div class="step-sub">Get recommendations</div>
+                </div>
+            </div>
+
+            {% if prediction %}
+            <div class="result-card">
+                <div class="result-details">
+                    <div class="result-image-container">
+                        <img src="{{ url_for('static', filename='uploads/' + uploaded_filename) }}" alt="Uploaded Plant Image" class="result-image">
+                    </div>
+                    <div class="result-info">
+                        <h3>{{ prediction.disease_name }}</h3>
+                        <p class="accuracy-score">Accuracy: <span>{{ prediction.accuracy }}%</span></p>
+                        <h4>Recommendation</h4>
+                        <ul>
+                            {% for item in prediction.recommendation %}
+                            <li>{{ item }}</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- Right: Recent Diagnoses Sidebar -->
+        <aside class="recent-card">
+            <h3>Recent Diagnoses</h3>
+            <ul class="recent-list">
+                {% if recent_diagnoses and recent_diagnoses|length > 0 %}
+                    {% for d in recent_diagnoses %}
+                    <li class="recent-item">
+                        <div>
+                            <div class="recent-title">{{ d.disease_name }}</div>
+                            <div class="recent-date">{{ d.timestamp[:10] }}</div>
+                        </div>
+                        {% set pct = (d.accuracy or 0)|int %}
+                        <span class="badge {% if pct >= 85 %}success{% elif pct >= 60 %}neutral{% else %}danger{% endif %}">{{ pct }}%</span>
+                    </li>
+                    {% endfor %}
+                {% else %}
+                    <li class="recent-item"><div class="recent-title">No diagnoses yet</div></li>
+                {% endif %}
+            </ul>
+        </aside>
+    </div>
+</div>
+<script>
+    document.getElementById('diagnose-btn').addEventListener('click', function() {
+        document.getElementById('file-input').click();
+    });
+
+    document.getElementById('file-input').addEventListener('change', function() {
+        if (this.files && this.files.length > 0) {
+            document.getElementById('upload-form').submit();
+        }
+    });
+    document.getElementById('upload-image-btn').addEventListener('click', function() {
+        document.getElementById('file-input').click();
+    });
+</script>
+<script>
+    // set progress bar widths from data attributes (avoids template inside CSS)
+    document.addEventListener('DOMContentLoaded', function() {
+        document.querySelectorAll('.bar-fill').forEach(function(el) {
+            var w = el.getAttribute('data-width');
+            if (w) {
+                // clamp and append percent
+                var pct = Math.max(0, Math.min(100, parseFloat(w) || 0));
+                el.style.width = pct + '%';
+            }
+        });
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - HibiCare</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web@2.1.1/dist/phosphor.js"></script>
+</head>
+<body class="auth-bg">
+    <header class="auth-header">
+        <a href="{{ url_for('landing') }}" class="back-link">
+            <i class="ph ph-arrow-left"></i> Back to Home
+        </a>
+        <div class="navbar-brand-container">
+            <img src="{{ url_for('static', filename='images/hibicare_logo.png') }}" alt="HibiCare Logo" class="navbar-logo">
+            <span class="navbar-brand-text">HibiCare</span>
+        </div>
+    </header>
+    
+    <div class="auth-welcome">
+        <h1>Welcome to HibiCare</h1>
+    </div>
+
+    <div class="auth-container">
+        <div class="auth-card">
+            <h2>Create Your Account</h2>
+            <p class="subtitle-text">Sign up to start your plant care journey</p>
+            <form method="POST" action="/signup">
+                <label for="fullname">Full Name</label>
+                <input type="text" id="fullname" name="fullname" placeholder="Enter your full name" required>
+
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" placeholder="Enter your email" required>
+                
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" placeholder="Enter your password" required>
+
+                <label for="confirm_password">Confirm Password</label>
+                <input type="password" id="confirm_password" name="confirm_password" placeholder="Re-enter your password" required>
+
+                <button type="submit" class="auth-btn">Sign Up</button>
+            </form>
+            <div class="or-separator"><span>Or</span></div>
+
+            <p class="signup-link">Already have an account? <a href="{{ url_for('login') }}">Sign in</a></p>
+        </div>
+    </div>
+</body>
+</html>
